@@ -36,7 +36,7 @@ const PARAM_GROUPS: Array<{ title: string; params: Param[] }> = [
     params: [
       {
         name: 'theme',
-        description: 'pixel, modern, editorial, swiss, terminal, gallery, postcard, bauhaus, blueprint, oil or ink. Anything else falls back to pixel.',
+        description: 'pixel, modern, editorial, swiss, terminal, gallery, postcard, bauhaus, blueprint, oil or minimal. Anything else falls back to pixel.',
       },
       {
         name: 'accent',

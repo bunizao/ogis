@@ -3,7 +3,7 @@ import { bauhausTheme } from './bauhaus';
 import { blueprintTheme } from './blueprint';
 import { editorialTheme } from './editorial';
 import { galleryTheme } from './gallery';
-import { inkTheme } from './ink';
+import { minimalTheme } from './minimal';
 import { modernTheme } from './modern';
 import { oilTheme } from './oil';
 import { pixelTheme } from './pixel';
@@ -23,5 +23,5 @@ export const themes: Record<OgThemeKey, ThemeDefinition> = {
   bauhaus: bauhausTheme,
   blueprint: blueprintTheme,
   oil: oilTheme,
-  ink: inkTheme,
+  minimal: minimalTheme,
 };

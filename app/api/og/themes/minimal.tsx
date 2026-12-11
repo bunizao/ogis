@@ -162,7 +162,7 @@ async function render(props: ThemeProps, _context: ThemeContext): Promise<React.
   );
 }
 
-export const inkTheme: ThemeDefinition = {
+export const minimalTheme: ThemeDefinition = {
   loadFonts,
   render,
   fontFamily: '"Instrument Sans", sans-serif',
