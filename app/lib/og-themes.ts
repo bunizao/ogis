@@ -52,6 +52,11 @@ export const OG_THEMES = [
     label: 'Oil',
     description: "The title lettered on a close-up of Van Gogh's brushwork. A cover image is laid under real impasto.",
   },
+  {
+    key: 'ink',
+    label: 'Ink',
+    description: "Ink on a white sheet, like a product's own pages: your mark, the headline, one line of context.",
+  },
 ] as const;
 
 export type OgThemeOption = (typeof OG_THEMES)[number];

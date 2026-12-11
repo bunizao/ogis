@@ -15,7 +15,7 @@ Open Graph images for blogs, from a single URL. Built with Next.js 16; runs on V
 
 ## Features
 
-- **Ten themes**: `pixel`, `modern`, `editorial`, `swiss`, `terminal`, `gallery`, `postcard`, `bauhaus`, `blueprint` and `oil`, each modelled on something real (a magazine, a museum label, a drawing sheet, a painted canvas) rather than decoration
+- **Eleven themes**: `pixel`, `modern`, `editorial`, `swiss`, `terminal`, `gallery`, `postcard`, `bauhaus`, `blueprint`, `oil` and `ink`, each modelled on something real (a magazine, a museum label, a drawing sheet, a painted canvas, a product's own pages) rather than decoration
 - **Your images**: cover image, site icon and author avatar, fetched and checked server-side
 - **Six pixel fonts**: Zpix plus five Geist Pixel cuts, bundled in `public/fonts`
 - **Fitted titles**: font size steps down with title length, and CJK counts as wide
@@ -89,6 +89,7 @@ If you only need the API (no landing page), set `OG_API_ONLY=true`. Every path o
 | `bauhaus` | Flat geometric tiles generated from the title, so every post gets its own pattern | `image` (a quarter circle across four tiles), `tag`, `accent` (the lead colour) |
 | `blueprint` | A drawing sheet with zone markers and a title block; `image` becomes a cyanotype detail callout | `image`, `icon`, `tag`, `accent` (the sheet) |
 | `oil` | The title lettered on a close-up of Van Gogh's brushwork, picked by the title; `image` is laid under real impasto so it reads as paint on canvas | `image`, `icon`, `tag`, `accent` (the site name) |
+| `ink` | Ink on a white sheet in a pale tray, like a product's own pages: the `icon` sits on the site name's baseline, the headline and excerpt at the foot; `image` takes the right column | `image`, `icon`, `tag`, `accent` (a dot on the tag) |
 
 `pixel`, `modern` and `gallery` fall back to a bundled starfield when no `image` is given. `postcard` prints a red stamp with the site's initial instead, `oil` uses one of its brushwork details, and the others simply lay out without one.
 
@@ -104,7 +105,7 @@ If you only need the API (no landing page), set `OG_API_ONLY=true`. Every path o
 | `reading` | 40 | Reading time, e.g. `5 min read` |
 | `tag` | 40 | Category or kicker |
 | `accent` | | Hex colour (`#e4002b` or `e4002b`). Colours the tag, or what the theme is built around (see the table above); invalid values use the theme default |
-| `theme` | | `pixel`, `modern`, `editorial`, `swiss`, `terminal`, `gallery`, `postcard`, `bauhaus`, `blueprint` or `oil`; anything else uses `pixel` |
+| `theme` | | `pixel`, `modern`, `editorial`, `swiss`, `terminal`, `gallery`, `postcard`, `bauhaus`, `blueprint`, `oil` or `ink`; anything else uses `pixel` |
 | `pixelFont` | | `zpix`, `geist-square`, `geist-circle`, `geist-line`, `geist-triangle`, `geist-grid` |
 | `image` | | Cover image URL |
 | `icon` | | Site icon URL |
