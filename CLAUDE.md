@@ -26,7 +26,7 @@ bun scripts/bench-og.mjs --cold 3   # Cold/warm render latency per theme and fon
 ### Key Files
 
 - `app/api/og/handler.tsx` — Main OG handler: route-key check, text sanitization and caps, accent parsing, image prefetch, theme dispatch.
-- `app/api/og/themes/` — One file per theme, each exporting `loadFonts` + `render`. `index.ts` is the registry, `shared.tsx` holds `Img`, `Cover`, `FILL`, `fitFontSize`, `brightness`, `seededRandom` and the Fontsource loader, `cjk-fonts.ts` the CJK fallback, `public-files.ts` the disk reads for bundled fonts and images.
+- `app/api/og/themes/` — One file per theme, each exporting `loadFonts` + `render`. `index.ts` is the registry, `shared.tsx` holds `Img`, `Cover`, `FILL`, `fitFontSize`, `brightness`, `seededRandom` and the Fontsource loader, `cjk-fonts.ts` the CJK fallback, `public-files.ts` the disk reads for bundled fonts and images, `optical.ts` a first glyph's side bearing (read from the TTF) and an inlined image's aspect ratio, for optical alignment.
 - `app/api/og/route.tsx` — `/api/og` wrapper around the shared handler.
 - `app/api/[ogKey]/route.tsx` — `/api/<key>` wrapper for the `OG_API_PATH` alias and the legacy `OG_SECRET` path.
 - `app/api/debug/route.ts` — `OG_ENABLE_DEBUG=true` only: reports why `image`/`icon`/`avatar` were accepted or rejected.

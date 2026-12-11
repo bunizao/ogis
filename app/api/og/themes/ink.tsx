@@ -1,3 +1,5 @@
+import { imageAspect, leadingBearing } from './optical';
+import { readPublicFile } from './public-files';
 import { fitFontSize, Img, loadFontsourceFamily } from './shared';
 import type { ThemeProps, ThemeFont, ThemeDefinition, ThemeContext } from './types';
 
@@ -8,6 +10,9 @@ function loadFonts(_context: ThemeContext): Promise<ThemeFont[]> {
 // Ink on white, the way a product's own pages look: a white sheet set in a
 // pale tray, the mark and name at the top, the headline and one line of
 // context at the foot. Nothing decorative; the accent only marks the tag.
+// Everything hangs on one left edge by its ink, not its box: the headline and
+// excerpt are pulled back by their first glyph's side bearing, and the icon
+// keeps its own aspect ratio so a tall mark has no empty sides.
 const TRAY = '#f4f4f5';
 const SHEET = '#ffffff';
 const INK = '#0a0a0a';
@@ -18,24 +23,30 @@ const SHEET_WIDTH = 1200 - MARGIN * 2;
 const SHEET_HEIGHT = 630 - MARGIN * 2;
 const COVER = 342;
 const ICON = 30;
+const EXCERPT = 26;
+const font = (weight: number) => readPublicFile(`fonts/instrument-sans/latin-${weight}-normal.ttf`);
 
-function render(props: ThemeProps, _context: ThemeContext): React.ReactElement {
+async function render(props: ThemeProps, _context: ThemeContext): Promise<React.ReactElement> {
   const { title, site, excerpt, tag, imageSrc, iconSrc } = props;
-  const textWidth = imageSrc ? 640 : 960;
+  const textWidth = imageSrc ? 640 : 840;
 
   const titleSize = imageSrc
     ? fitFontSize(title, [
-        [14, 76],
-        [28, 62],
-        [48, 52],
+        [14, 72],
+        [28, 60],
+        [48, 50],
         [Infinity, 44],
       ])
     : fitFontSize(title, [
-        [16, 96],
-        [30, 78],
-        [52, 64],
-        [Infinity, 54],
+        [16, 88],
+        [30, 72],
+        [52, 60],
+        [Infinity, 52],
       ]);
+  const [regular, medium] = await Promise.all([font(400), font(500)]);
+  const titleIndent = -leadingBearing(medium, title, titleSize);
+  const excerptIndent = excerpt ? -leadingBearing(regular, excerpt, EXCERPT) : 0;
+  const iconWidth = iconSrc ? Math.round(ICON * Math.min(Math.max(imageAspect(iconSrc) ?? 1, 0.25), 4)) : 0;
 
   return (
     <div
@@ -66,9 +77,9 @@ function render(props: ThemeProps, _context: ThemeContext): React.ReactElement {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: imageSrc ? textWidth : '100%' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             {/* Sized to the name and set on its baseline, not centred on the line. */}
-            {iconSrc ? <Img src={iconSrc} width={ICON} height={ICON} style={{ transform: 'translateY(-5px)' }} /> : null}
+            {iconSrc ? <Img src={iconSrc} width={iconWidth} height={ICON} style={{ transform: 'translateY(-5px)' }} /> : null}
             <span style={{ fontSize: 28, fontWeight: 600, letterSpacing: '-0.02em' }}>{site}</span>
           </div>
           {tag && !imageSrc ? (
@@ -101,10 +112,11 @@ function render(props: ThemeProps, _context: ThemeContext): React.ReactElement {
               display: 'block',
               textWrap: 'pretty',
               lineClamp: 2,
+              marginLeft: titleIndent,
               fontSize: titleSize,
-              fontWeight: 600,
+              fontWeight: 500,
               lineHeight: 1.04,
-              letterSpacing: '-0.03em',
+              letterSpacing: '-0.035em',
             }}
           >
             {title}
@@ -115,9 +127,10 @@ function render(props: ThemeProps, _context: ThemeContext): React.ReactElement {
                 display: 'block',
                 textWrap: 'pretty',
                 lineClamp: 2,
-                maxWidth: imageSrc ? textWidth : 880,
-                marginTop: 22,
-                fontSize: 26,
+                maxWidth: imageSrc ? textWidth : 780,
+                marginTop: 20,
+                marginLeft: excerptIndent,
+                fontSize: EXCERPT,
                 lineHeight: 1.45,
                 color: MUTED,
               }}

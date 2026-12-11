@@ -89,7 +89,7 @@ If you only need the API (no landing page), set `OG_API_ONLY=true`. Every path o
 | `bauhaus` | Flat geometric tiles generated from the title, so every post gets its own pattern | `image` (a quarter circle across four tiles), `tag`, `accent` (the lead colour) |
 | `blueprint` | A drawing sheet with zone markers and a title block; `image` becomes a cyanotype detail callout | `image`, `icon`, `tag`, `accent` (the sheet) |
 | `oil` | The title lettered on a close-up of Van Gogh's brushwork, picked by the title; `image` is laid under real impasto so it reads as paint on canvas | `image`, `icon`, `tag`, `accent` (the site name) |
-| `ink` | Ink on a white sheet in a pale tray, like a product's own pages: the `icon` sits on the site name's baseline, the headline and excerpt at the foot; `image` takes the right column | `image`, `icon`, `tag`, `accent` (a dot on the tag) |
+| `ink` | Ink on a white sheet in a pale tray, like a product's own pages: the `icon` keeps its own aspect ratio and sits on the site name's baseline, the headline and excerpt at the foot, everything aligned by its ink rather than its box; `image` takes the right column | `image`, `icon`, `tag`, `accent` (a dot on the tag) |
 
 `pixel`, `modern` and `gallery` fall back to a bundled starfield when no `image` is given. `postcard` prints a red stamp with the site's initial instead, `oil` uses one of its brushwork details, and the others simply lay out without one.
 
