@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react']
+      small:
+        update-types: [minor, patch]
+    ignore:
+      # jsdom 31 needs an undici that Bun has since 1.5. Raise Bun here and in the Dockerfile first.
+      - { dependency-name: jsdom, versions: ['>=31'] }
+
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ['*']

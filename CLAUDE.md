@@ -82,6 +82,13 @@ These cost real debugging time; the theme render tests in `tests/themes/` catch 
 - `output: 'standalone'` is only set when `NEXT_OUTPUT=standalone` (the Dockerfile does); `next start` warns about it otherwise.
 - No native modules: the Dockerfile builds once on the build platform and copies the output into each target arch.
 
+### Packages
+
+- First look whether the platform, Next.js or something already installed does it.
+- Take the newest major version. If something holds it back, say what in `.github/dependabot.yml`, beside the line that ignores it.
+- Versions are exact; `bun add` writes them that way (`bunfig.toml`).
+- Say in the pull request what a new package is for. When the last use of a package goes, remove the package.
+
 ### Testing
 
 - `.github/workflows/test.yml` runs `tsc --noEmit` and `bun test` on PRs and `main`. Its fresh checkout is what catches a bundled font or image that exists locally but was never committed: the theme tests read every one from `public/`.
