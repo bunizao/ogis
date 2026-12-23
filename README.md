@@ -126,7 +126,7 @@ https://your-domain.com/api/og?title=Hello&site=Blog&theme=editorial&tag=Essay&a
 - `http`/`https` only, on the default port, with no credentials in the URL
 - The host must resolve to a public IP address, and the download connects to one of the addresses that were checked, so DNS rebinding can't point it elsewhere. This is checked again on every redirect, with at most 3 redirects
 - 4 second timeout, 6 MB limit
-- PNG, JPEG, GIF or SVG, detected from the bytes rather than the extension. WebP and AVIF are not supported by Satori
+- PNG, JPEG, GIF, SVG, WebP or AVIF, detected from the bytes rather than the extension. WebP and AVIF are decoded on the server, up to 25 megapixels; animated ones are not supported
 
 An image that fails any check is dropped and the card renders without it. Set `OG_ENABLE_DEBUG=true` and call `/api/debug` with the same query to see why an image was rejected.
 

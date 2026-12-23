@@ -31,6 +31,7 @@ bun scripts/bench-og.mjs --cold 3   # Cold/warm render latency per theme and fon
 - `app/api/[ogKey]/route.tsx` — `/api/<key>` wrapper for the `OG_API_PATH` alias and the legacy `OG_SECRET` path.
 - `app/api/debug/route.ts` — `OG_ENABLE_DEBUG=true` only: reports why `image`/`icon`/`avatar` were accepted or rejected.
 - `app/lib/og-remote-image.ts` — Server-side image loader with SSRF checks, size/time limits and format sniffing.
+- `app/lib/og-decode-image.ts` — WebP and AVIF to PNG, through the WebAssembly decoders of `@jsquash/*`. Next's tracing ships the `.wasm` files because their paths are spelled out.
 - `app/lib/og-route-keys.ts` — Which `/api/<key>` segments are served. `og` is always public.
 - `app/lib/og-themes.ts` — Theme keys, labels and descriptions shared by the handler and the landing page.
 - `app/lib/cover-photos.ts` — Unsplash sample covers for the playground picker, with credits (also listed in the README, which the footer links to).
@@ -61,7 +62,7 @@ bun scripts/bench-og.mjs --cold 3   # Cold/warm render latency per theme and fon
 - Hostnames resolved over DoH JSON: `dns.google`, then Cloudflare, AliDNS and DNSPod (`doh.pub`) for hosts in mainland China. Each provider gets 300ms before the next joins, failures hand over at once, first answer wins; 2s timeout, 10-minute bounded cache. Every resolved IP must be public (IPv4 and IPv6, IPv4-mapped delegated to IPv4)
 - Redirects followed manually, at most 3, re-checking every hop
 - Downloads go through `node:http(s)` with `publicOnlyLookup`, so the socket connects to an address that passed the check, never to a second system-DNS answer (DNS rebinding). Tests spy on `remoteImageDeps.fetch` instead of opening sockets
-- 4s timeout, 6 MB cap, format sniffed from bytes: PNG/JPEG/GIF/SVG pass, WebP/AVIF are rejected (Satori can't decode them)
+- 4s timeout, 6 MB cap, format sniffed from bytes: PNG/JPEG/GIF/SVG pass, WebP/AVIF become PNG in `og-decode-image.ts` (Satori can't decode them), at most 25 megapixels by their header
 
 ### Satori Gotchas
 
