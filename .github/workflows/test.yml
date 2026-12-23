@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Reads packageManager (bun@1.5.0), the same version the Dockerfile pins.
       - uses: oven-sh/setup-bun@v2
         with:
