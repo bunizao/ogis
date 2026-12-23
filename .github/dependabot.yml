@@ -9,9 +9,6 @@ updates:
         patterns: ['react', 'react-dom', '@types/react']
       small:
         update-types: [minor, patch]
-    ignore:
-      # jsdom 31 needs an undici that Bun has since 1.5. Raise Bun here and in the Dockerfile first.
-      - { dependency-name: jsdom, versions: ['>=31'] }
 
   - package-ecosystem: docker
     directory: /

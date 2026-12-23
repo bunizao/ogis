@@ -64,13 +64,16 @@ for (const key of [...windowKeys, ...elementKeys]) {
   }
 }
 
-// Bun ships its own CustomEvent, but jsdom only dispatches its own. Radix's
-// focus scope builds one from the global, so the jsdom class has to win.
-Object.defineProperty(globalThis, 'CustomEvent', {
-  value: window.CustomEvent,
-  configurable: true,
-  writable: true,
-});
+// Bun ships its own CustomEvent and EventTarget, but jsdom only takes its own.
+// Radix's focus scope builds events from the global one and its dialog calls
+// the listener methods of the other, so the jsdom classes have to win.
+for (const key of ['CustomEvent', 'EventTarget'] as const) {
+  Object.defineProperty(globalThis, key, {
+    value: window[key],
+    configurable: true,
+    writable: true,
+  });
+}
 
 if (!globalThis.requestAnimationFrame) {
   globalThis.requestAnimationFrame = (callback: FrameRequestCallback) => {
