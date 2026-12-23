@@ -1,7 +1,7 @@
 # Install and build on the build machine's own platform: the output is plain
 # JavaScript and WebAssembly, so one build serves every architecture and the
 # final stage only copies files.
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.2-alpine AS bun
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0-alpine AS bun
 
 FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
