@@ -1,0 +1,3 @@
+# `bun add` writes the exact version.
+[install]
+exact = true

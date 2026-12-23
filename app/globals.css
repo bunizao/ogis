@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Dark mode follows the system, so shadcn's `dark:` styles key off the same media query. */
 @custom-variant dark (@media (prefers-color-scheme: dark));
