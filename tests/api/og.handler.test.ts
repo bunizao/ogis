@@ -133,6 +133,12 @@ describe('text', () => {
     expect(rendered?.props.excerpt).toBe('Line Break');
   });
 
+  test('keeps joined emoji whole and drops marks nobody sees', async () => {
+    const title = encodeURIComponent('\u{1F469}\u200D\u{1F4BB} at\u2003work, zero\u200Bwidth\uFEFF');
+    const { rendered } = await render(`https://example.com/api/og?title=${title}`);
+    expect(rendered?.props.title).toBe('\u{1F469}\u200D\u{1F4BB} at work, zerowidth');
+  });
+
   test('keeps single hyphens intact', async () => {
     const { rendered } = await render(
       'https://example.com/api/og?title=state-of-the-art&excerpt=Pause%20%E2%80%94%20resume'

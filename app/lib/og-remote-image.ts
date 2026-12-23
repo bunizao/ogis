@@ -2,12 +2,14 @@
 // server so a bad URL can never reach Satori: every hop is checked against
 // public-IP rules and connects only to an address that passed them, the
 // download is bounded in time and size, and the bytes are sniffed so only
-// formats Satori can decode get through. Anything else falls back to "no
+// formats Satori can decode get through, with WebP and AVIF turned into PNG
+// first. Anything else falls back to "no
 // image" instead of failing the whole render.
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { isIP, type LookupFunction } from 'node:net';
 import { Readable } from 'node:stream';
+import { decodeToPng, sniffDecodableType } from './og-decode-image';
 
 const DNS_TIMEOUT_MS = 2000;
 // How long a DoH provider has to itself before the next one is asked as well.
@@ -18,7 +20,7 @@ const FETCH_TIMEOUT_MS = 4000;
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
 // Leaving WebP/AVIF out lets content-negotiating CDNs (Unsplash, Ghost, imgix)
-// answer with a format Satori can decode.
+// answer with a format Satori can decode, which saves decoding it here.
 const ACCEPT_HEADER = 'image/png,image/jpeg,image/gif,image/svg+xml;q=0.9,*/*;q=0.1';
 // node:http sends none, and some image hosts refuse requests without one.
 const USER_AGENT = 'ogis (+https://github.com/bunizao/ogis)';
@@ -423,6 +425,12 @@ async function downloadImage(
 
       const bytes = await readCapped(response.body, MAX_IMAGE_BYTES);
       if (!bytes) return { rejection: 'too-large' };
+
+      const decodable = sniffDecodableType(bytes);
+      if (decodable) {
+        const png = await decodeToPng(bytes, decodable);
+        return png ? { dataUrl: `data:image/png;base64,${toBase64(png)}` } : { rejection: 'unsupported-format' };
+      }
 
       const type = sniffImageType(bytes, response.headers.get('content-type') ?? '');
       if (!type) return { rejection: 'unsupported-format' };

@@ -22,7 +22,10 @@ const MAX_LENGTH = {
 
 // Built from a string: SWC emits the line/paragraph separators of a regex
 // literal as raw characters, which webpack then fails to parse.
-const UNICODE_SPACES = new RegExp('[\\u2000-\\u200F\\u2028-\\u202F]', 'g');
+const UNICODE_SPACES = new RegExp('[\\u2000-\\u200A\\u2028\\u2029\\u202F]', 'g');
+// Marks nobody sees: a space in their place would split the word. The joiner
+// (U+200D) stays, because it is what makes one emoji out of several.
+const INVISIBLE = new RegExp('[\\u200B\\u200C\\u200E\\u200F\\u202A-\\u202E\\u2060\\uFEFF]', 'g');
 
 // Sanitize text - replace unsupported characters with safe alternatives
 function sanitizeText(text: string): string {
@@ -32,6 +35,7 @@ function sanitizeText(text: string): string {
     .replace(/[''‘’]/g, "'")
     .replace(/…/g, '...')
     .replace(UNICODE_SPACES, ' ')
+    .replace(INVISIBLE, '')
     .replace(/ {2,}/g, ' ')
     .trim();
 }

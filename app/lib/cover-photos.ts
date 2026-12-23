@@ -1,5 +1,5 @@
 // Sample covers for the playground, all from Unsplash. `fm=jpg` matters: Unsplash
-// would otherwise negotiate WebP or AVIF, which the image loader rejects.
+// would otherwise negotiate WebP or AVIF, which take longer to draw.
 
 const unsplash = (id: string, size: string) => `https://images.unsplash.com/photo-${id}?${size}&fm=jpg&q=80`;
 
